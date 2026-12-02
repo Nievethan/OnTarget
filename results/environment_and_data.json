@@ -1,0 +1,17 @@
+{
+  "python": "3.13.16",
+  "torch": "2.14.1+cu130",
+  "scikit_learn": "1.6.1",
+  "numpy": "2.4.6",
+  "pandas": "2.2.3",
+  "training_seed": 42,
+  "data_source": "https://github.com/hudl/open-data",
+  "statsbomb_source_git_commit": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+  "processed_dataset_path": "ontarget_shots_cleaned.parquet",
+  "processed_dataset_rows": 106717,
+  "split_sizes": {
+    "train": 74597,
+    "validation": 15850,
+    "test": 16270
+  }
+}

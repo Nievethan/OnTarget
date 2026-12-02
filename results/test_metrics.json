@@ -1,0 +1,32 @@
+{
+  "split": "held_out_test",
+  "training_seed": 42,
+  "n_test": 16270,
+  "goal_rate": 0.10405654578979717,
+  "metrics": {
+    "Constant Baseline": {
+      "Log Loss": 0.33392467625755035,
+      "Brier Score": 0.09323226843652561,
+      "ROC-AUC": 0.5,
+      "Average Precision": 0.10405654578979717
+    },
+    "Logistic Regression": {
+      "Log Loss": 0.267845980503252,
+      "Brier Score": 0.07643794952058318,
+      "ROC-AUC": 0.8038137983758651,
+      "Average Precision": 0.4110528379306463
+    },
+    "OnTarget MLP": {
+      "Log Loss": 0.26538515321458694,
+      "Brier Score": 0.07572009914648785,
+      "ROC-AUC": 0.8080908596227354,
+      "Average Precision": 0.4183653696142214
+    },
+    "StatsBomb xG (Reference)": {
+      "Log Loss": 0.26498836166262496,
+      "Brier Score": 0.07503474615627014,
+      "ROC-AUC": 0.8086186189873188,
+      "Average Precision": 0.43429399556836185
+    }
+  }
+}

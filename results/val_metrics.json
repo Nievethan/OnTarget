@@ -1,5 +1,5 @@
 {
-  "created": "2026-11-12T12:57:38",
+  "created": "2026-11-27T13:20:28",
   "split": "validation",
   "seed": 42,
   "n_train": 74597,
@@ -63,14 +63,14 @@
       "ROC-AUC": 0.5
     },
     "Logistic Regression": {
-      "Log Loss": 0.26482781767845154,
-      "Brier Score": 0.07600261270999908,
-      "ROC-AUC": 0.8092074900467051
+      "Log Loss": 0.2647683322429657,
+      "Brier Score": 0.07599053531885147,
+      "ROC-AUC": 0.8094209861328358
     },
     "MLP": {
-      "Log Loss": 0.2622119188308716,
-      "Brier Score": 0.0753578394651413,
-      "ROC-AUC": 0.8120088188023541
+      "Log Loss": 0.2622561454772949,
+      "Brier Score": 0.0753653347492218,
+      "ROC-AUC": 0.8119873906383537
     },
     "StatsBomb xG (reference)": {
       "Log Loss": 0.2637975285266642,
