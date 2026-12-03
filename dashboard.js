@@ -18,7 +18,7 @@ const groups = [
   {title: 'Defence', fields: [
     {k: 'defenders_in_cone', label: 'Defenders in cone', desc: 'Opponents between the ball and the goal', min: 0, max: 10, step: 1, full: true},
     {k: 'closest_defender_dist', label: 'Nearest defender', unit: 'm', desc: 'Shooter to the closest opponent', min: 0, max: 129, step: 0.1, full: true},
-    {k: 'gk_distance_to_goal', label: 'Keeper from goal', unit: 'm', desc: 'Keeper to the centre of the goal', min: 0, max: 129, step: 0.1, full: true},
+    {k: 'gk_distance_to_goal', label: 'Keeper from net', unit: 'm', desc: 'Straight-line distance to the middle of the goal line', min: 0, max: 129, step: 0.1, full: true},
   ], flags: [['gk_in_cone', 'Keeper in cone'], ['under_pressure', 'Under pressure']]},
   {title: 'Shot', selects: [['body_part', 'Body part'], ['technique', 'Technique'], ['play_pattern', 'Play pattern'], ['shot_type', 'Shot type']],
    flags: [['first_time', 'First-time'], ['one_on_one', 'One-on-one'], ['open_goal', 'Open goal'], ['aerial_won', 'Aerial won']]},
@@ -192,8 +192,6 @@ function render(r, d) {
   $('mlpp').textContent = pct(c.mlp) + ' chance of scoring';
   $('mlpMeter').style.width = (Math.min(c.mlp, 1) * 100).toFixed(1) + '%';
   $('lr').textContent = c.lr.toFixed(3) + ' xG';
-  const delta = c.mlp - c.lr;
-  $('delta').textContent = (delta >= 0 ? '+' : '−') + Math.abs(delta).toFixed(3);
 
   const dx = (120 - d.x) * M_X, dy = (d.y - 40) * M_Y;
   $('angle').textContent = (Math.atan2(7.32 * Math.max(dx, 1e-7), dx * dx + dy * dy - 3.66 ** 2) * 180 / Math.PI).toFixed(1) + '°';

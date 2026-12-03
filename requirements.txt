@@ -1,11 +1,18 @@
-torch
-pandas
-numpy
-scikit-learn
-matplotlib
-seaborn
-pyarrow
-tqdm
+# OnTarget environment
+# Python 3.11-3.13 (results were produced on Python 3.13; exact versions are
+# recorded in results/environment_and_data.json).
+
+# Core: training, evaluation and inference
+torch>=2.6,<3
+numpy>=1.26,<3
+pandas>=2.2,<3
+scikit-learn==1.6.1   # pinned: the saved scaler and logistic regression were pickled with 1.6.1
+joblib>=1.4,<2
+pyarrow>=15           # reading/writing the processed Parquet dataset
+
+# Notebook, plots and progress bars
+matplotlib>=3.8,<4
+seaborn>=0.13
+tqdm>=4.66
 jupyter
-statsbombpy
-pytest
+ipywidgets>=8         # Section 15 interactive estimator
