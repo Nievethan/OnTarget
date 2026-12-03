@@ -55,12 +55,30 @@ This document summarizes each member's contributions to the OnTarget project, in
 
 ---
 
+## Milestone 3 — Technical Checkpoint (December 4, 2026)
+
+### Nievethan Thanienayagam — Final Demo Visual Implementation
+
+- Final Demo Building
+- Update README.md and CONTIBRIBUTIONS.md
+
+### Gitae Yang — Finalized Notebook
+
+- Finalized the training notebook for Milestone 3 by updating evaluation metrics, learning curves, controlled experiments and model verification. Developed the interactive web demo and contributed to the final technical report and presentation.
+
+### Arno Nazarian — Visual Design/Debugging and Powerpoint Creation
+
+- Designed visual and architecture
+- Bug fixes on demo
+
+---
+
 ## Use of Generative AI Tools
 
 | Member | Tool | Purpose |
 |---|---|---|
 | Gitae Yang | ChatGPT (OpenAI) | Code development and debugging assistance, visualization and interactive estimator design, result interpretation, and documentation review. |
 | Arno Nazarian | Claude (Anthropic) | Git and notebook assistance, debugging, evaluation methodology, and experiment code review. |
-| Nievethan Thanienayagam | To be confirmed | Confirm AI tool use and purpose, if applicable. |
+| Nievethan Thanienayagam | Gemini (Google) | Used as a mentor to grasp concepts, debug, and develop. |
 
 All team members are responsible for reviewing, testing, and understanding their contributions. Experimental results are based on executed project code.

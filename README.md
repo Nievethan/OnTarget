@@ -48,15 +48,49 @@ A logistic regression classifier serves as the main baseline. A constant predict
 
 ## Running OnTarget
 
-### Google Colab — Complete Reproducible Pipeline
+### Interactive Web Demo (Local Inference App)
+
+OnTarget includes a standalone local web dashboard (`app.py`, `inference.py`, `index.html`, `dashboard.js`) that runs live expected goals (xG) inference using the saved PyTorch MLP and Logistic Regression models.
+
+#### Prerequisites
+- **Python 3.11 or 3.12** recommended.
+- Trained model artifacts in `models/` (`ontarget_mlp.pth`, `logistic_regression.joblib`, `standard_scaler.joblib`, `model_config.json`), along with `demo_examples/heldout_shots_12.csv` and `results/`.
+  - *Note:* `models/` is excluded from Git via `.gitignore`. On a fresh clone without `models/`, either unpack `OnTarget_models.zip` into `models/` or run `OnTarget_training_Working_Model.ipynb` through Section 13 to generate them.
+
+#### Option A: Windows Quick Start (Batch Scripts)
+1. **First-time setup:** Double-click or run `SETUP_DEMO.bat`. This creates a `.venv` virtual environment and installs all packages from `requirements.txt`.
+2. **Launch the app:** Double-click or run `START_DEMO.bat`.
+
+#### Option B: Manual / Cross-Platform Startup
+```bash
+# 1. Create and activate a virtual environment (or use your existing Python environment)
+python -m venv .venv
+
+# Windows (PowerShell)
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe app.py
+
+# macOS / Linux
+source .venv/bin/activate
+pip install -r requirements.txt
+python app.py
+```
+
+On startup, `app.py`:
+1. Loads the saved scaler, MLP checkpoint, and logistic regression baseline through `inference.py`.
+2. Replays the 12 held-out verification shots in `demo_examples/heldout_shots_12.csv` and prints the maximum prediction difference.
+3. Starts a local HTTP server at **`http://127.0.0.1:8765`** and automatically opens the dashboard in your default browser.
+4. Press `Ctrl+C` in the terminal to stop the server.
+
+### Google Colab / Local Notebook — Complete Reproducible Pipeline
 
 **Main notebook:** `OnTarget_training_Working_Model.ipynb`
 
-1. Open the main notebook in Google Colab.
-2. Select **Runtime → Change runtime type** and choose a CPU runtime or GPU runtime.
+1. Open the main notebook in Google Colab (or locally in Jupyter after running `pip install -r requirements.txt`).
+2. In Colab, select **Runtime → Change runtime type** and choose a CPU runtime or GPU runtime.
 3. Select **Runtime → Run all**.
-4. Allow the notebook to finish preprocessing, training, validation, evaluation and checkpoint saving.
-5. Use the interactive estimator in Section 15 after the preceding sections have executed.
+4. Allow the notebook to finish preprocessing, training, validation, evaluation, and checkpoint saving.
+5. Use the notebook's interactive estimator in Section 15 after the preceding sections have executed.
 
 **No manual dataset upload is necessary.**
 
@@ -64,15 +98,17 @@ Section 2 automatically checks for `ontarget_shots_cleaned.parquet`. If the file
 
 In our fresh CPU test, initial data retrieval and preprocessing took approximately 35 minutes. Subsequent training and experiments require additional computation time. The first execution also requires internet access and sufficient temporary storage.
 
-If the notebook is restarted in a fresh Colab runtime, temporary files may have to be regenerated. If the processed Parquet is already available in the current runtime, the preprocessing stage is skipped.
+If the notebook is restarted in a fresh Colab runtime, temporary files may have to be regenerated. If the processed Parquet is already available locally or in the current runtime, the preprocessing stage is skipped.
 
 ### Dependencies
 
-The repository includes `requirements.txt` for the Python environment. For local execution, install dependencies with:
+The repository includes `requirements.txt` for the Python environment. Install dependencies manually with:
 
-`pip install -r requirements.txt`
+```bash
+pip install -r requirements.txt
+```
 
-Python, Git, internet access, and the required packages must be available. Google Colab includes many common machine learning libraries, but dependencies should be checked against the environment file.
+Python, Git, internet access (if downloading StatsBomb Open Data), and the required packages must be available. Google Colab includes many common machine learning libraries, but dependencies should be checked against `requirements.txt`.
 
 ## Validation Results
 
@@ -133,33 +169,32 @@ Section 13 saves the trained models and supporting files under `models/`:
 
 Section 13.2 verifies that the saved model can be reloaded and packages these files into `OnTarget_models.zip`.
 
-The generated files are written into the execution environment. In Google Colab, these files are temporary unless saved or downloaded separately.
+The generated files are written into the execution environment and are loaded directly by `inference.py` and `app.py` for the standalone web demo. In Google Colab, these files are temporary unless saved or downloaded separately (e.g., via `OnTarget_models.zip`).
 
-## Interactive Shot Opportunity Estimator
+## Interactive Shot Analysis Web Demo & Estimator
 
-Section 15 provides an interactive interface with controls for:
+### Standalone Web Dashboard (`app.py`)
 
-- Shooting location
-- Number of defenders in the shooting cone
-- Whether the shooter is under pressure
-- Shooting body part
+The local web interface (`index.html` and `dashboard.js`, served by `app.py`) runs live inference directly on the saved MLP and logistic regression models without retraining. It provides:
 
-The estimator searches the training data for nearby historical shots matching the selected conditions. It uses the saved MLP to predict each comparable shot's scoring probability and reports the average prediction.
+- **Interactive attacking-half pitch & xG heatmap:** Click anywhere on the pitch to move the shot and view predicted xG across the attacking half under the active conditions.
+- **Shot and defensive controls:** Location (distance out and left/right offset in metres), defenders in the shooting cone, nearest defender distance, goalkeeper distance and cone presence, body part, technique, play pattern, shot type, and context flags (under pressure, first-time, one-on-one, open goal, aerial won).
+- **Live model comparison & sensitivity:** Displays OnTarget MLP xG, logistic regression baseline xG, the difference between them, visible goal angle, and a defender-count sensitivity breakdown.
 
-The interface also displays the number of comparable shots, their variation in predicted probability, and available goalkeeper and defensive information.
+### Notebook Estimator (Section 15)
 
-Shot location and distance are presented using StatsBomb coordinates and approximate meter conversions based on a 105 m × 68 m pitch.
-
-**Important:** The estimate represents the average prediction for comparable historical shots. It is not an exact simulation of a newly created shot.
-
-Section 15 does not retrain the MLP during inference. However, in the current complete notebook, its supporting functions and training reference data are prepared by earlier sections. A separate inference-only demonstration is planned for the final milestone.
+Section 15 of `OnTarget_training_Working_Model.ipynb` also provides a notebook-based interactive interface with controls for shooting location, defenders in the shooting cone, pressure, and shooting body part. That estimator searches the training data for comparable historical shots matching the selected conditions and reports the average MLP prediction across those shots.
 
 ## Repository Structure
 
-- `OnTarget_training_Working_Model.ipynb` — Complete end-to-end pipeline and interactive estimator
-- `DataPreprocessing.ipynb` — Original standalone preprocessing implementation
-- `OnTarget_training.ipynb` — Earlier training and evaluation work
-- `results/` — Validation metrics, experiments, analysis and plots
+- `app.py` — Local HTTP server and JSON API serving the interactive web demo on `http://127.0.0.1:8765`
+- `inference.py` — Standalone inference pipeline, spatial geometry calculations, feature alignment, and model loading
+- `index.html` & `dashboard.js` — Browser frontend for the interactive shot analysis dashboard
+- `SETUP_DEMO.bat` & `START_DEMO.bat` — Windows setup (`.venv` creation + dependency install) and demo launcher scripts
+- `demo_examples/heldout_shots_12.csv` — 12 held-out shots replayed on startup to verify live inference accuracy
+- `OnTarget_training_Working_Model.ipynb` — Complete end-to-end training, evaluation, ablation, and analysis notebook
+- `DataPreprocessing.ipynb` — Original standalone preprocessing and feature engineering implementation
+- `results/` — Validation/test metrics, experiments, learning curves, error analysis, and soccer visualization tables/plots
 - `requirements.txt` — Environment dependencies
 - `CONTRIBUTIONS.md` — Individual responsibilities and AI-tool disclosure
 - `README.md` — Setup, execution and project documentation

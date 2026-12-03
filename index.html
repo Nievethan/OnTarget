@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OnTarget · Shot analysis</title>
+<style>
+:root{
+  --ink:#15232b;        /* text, top bar */
+  --ink-2:#4d5f68;      /* secondary text */
+  --canvas:#e9eeee;     /* app background */
+  --surface:#ffffff;    /* panels */
+  --rule:#d5dddd;       /* dividers */
+  --turf:#2c6a4e;       /* pitch + UI accent */
+  --turf-2:#285f46;
+  --warn:#a3402a;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif;color:var(--ink);background:var(--canvas);font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--turf);outline-offset:2px}
+
+/* Top bar */
+.bar{display:flex;align-items:center;gap:20px;height:56px;padding:0 24px;background:var(--ink);color:#fff}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:-.3px}
+.brand svg{width:22px;height:22px}
+.bar .view{color:#a9b9bf;font-size:13px;padding-left:20px;border-left:1px solid #33454f}
+.bar .meta{margin-left:auto;display:flex;align-items:center;gap:18px;font-size:12.5px;color:#a9b9bf}
+.live{display:inline-flex;align-items:center;gap:7px;color:#d9e8e1}
+.live i{width:8px;height:8px;border-radius:50%;background:#55c08b;box-shadow:0 0 0 3px rgba(85,192,139,.18)}
+.live.busy i{background:#e3b341;box-shadow:0 0 0 3px rgba(227,179,65,.2)}
+.live.err i{background:#e0624a;box-shadow:0 0 0 3px rgba(224,98,74,.2)}
+
+/* Workspace */
+.workspace{display:grid;grid-template-columns:300px minmax(0,1fr) 320px;gap:16px;padding:16px;max-width:1680px;margin:0 auto;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--rule);border-radius:10px}
+.panel>header{padding:14px 18px 12px;border-bottom:1px solid var(--rule)}
+h1,h2,h3{margin:0}
+h2{font-size:15px;font-weight:650}
+.sub{margin:2px 0 0;color:var(--ink-2);font-size:12.5px}
+
+/* Control rail */
+.group{padding:14px 18px 16px;border-bottom:1px solid var(--rule)}
+.group:last-of-type{border-bottom:0}
+.group h3{font-size:12.5px;font-weight:650;color:var(--ink-2);margin-bottom:10px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
+.fields .full{grid-column:1/-1}
+label{display:block;font-size:12.5px;font-weight:550}
+label .unit{color:var(--ink-2);font-weight:400}
+label .desc{display:block;color:var(--ink-2);font-weight:400;font-size:11.5px;line-height:1.35;margin-top:1px}
+input[type=number],select{display:block;width:100%;margin-top:4px;padding:7px 9px;border:1px solid #c4cfcf;border-radius:6px;background:#fff;color:var(--ink);font:inherit;font-size:13.5px}
+input[type=number]:hover,select:hover{border-color:#9fb0b0}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:7px 10px;margin-top:12px}
+.check{display:flex;align-items:center;gap:7px;font-weight:450;cursor:pointer}
+.check input{accent-color:var(--turf);width:15px;height:15px;margin:0}
+.footnote{margin:0;padding:12px 18px 16px;color:var(--ink-2);font-size:11.5px;line-height:1.5;border-top:1px solid var(--rule)}
+
+/* Pitch */
+.stage header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.pitchwrap{padding:16px 18px 18px}
+#heat{display:block;width:100%;height:auto;max-height:calc(100vh - 230px);cursor:crosshair;border-radius:8px}
+.scale{display:flex;align-items:center;gap:12px;margin-top:14px;font-size:12px;color:var(--ink-2)}
+.scale .ramp{flex:1;max-width:420px;position:relative;height:28px}
+.scale .ramp b{display:block;height:10px;border-radius:5px}
+.scale .ticks{position:absolute;left:0;right:0;top:13px;height:14px}
+.scale .ticks span{position:absolute;transform:translateX(-50%);font-size:11px}
+.scale .ticks span:first-child{transform:none}
+.scale .ticks span:last-child{transform:translateX(-100%)}
+.hint{margin-left:auto;font-size:12px;color:var(--ink-2)}
+
+/* Readout */
+.readout section{padding:16px 18px;border-bottom:1px solid var(--rule)}
+.readout section:last-child{border-bottom:0}
+.kpi .label{font-size:12.5px;color:var(--ink-2)}
+.kpi .value{font-size:44px;font-weight:700;letter-spacing:-1.5px;line-height:1.05;margin-top:4px}
+.kpi .value small{font-size:16px;font-weight:600;letter-spacing:0;color:var(--ink-2);margin-left:4px}
+.kpi .pct{font-size:13px;color:var(--ink-2);margin-top:2px}
+.meter{height:8px;background:#e6ecec;border-radius:4px;margin-top:12px;overflow:hidden}
+.meter b{display:block;height:100%;width:0;background:var(--turf);border-radius:4px;transition:width .25s ease}
+.compare{display:grid;grid-template-columns:1fr auto;row-gap:8px;font-size:13px}
+.compare dt{color:var(--ink-2)}
+.compare dd{margin:0;text-align:right;font-weight:600}
+.sens h3{font-size:12.5px;font-weight:650;margin-bottom:2px}
+.sens .sub{margin-bottom:12px}
+.bars{display:grid;grid-template-columns:22px 1fr 54px;align-items:center;gap:7px 10px;font-size:12.5px}
+.bars .track{height:14px;background:#eef2f2;border-radius:3px;overflow:hidden}
+.bars .track b{display:block;height:100%;background:#9bb5aa;border-radius:3px}
+.bars .on .track b,.bars .on{font-weight:700}
+.bars .row.on .track b{background:var(--turf)}
+.bars .row{display:contents}
+.bars .n{text-align:right;color:var(--ink-2)}
+.bars .v{text-align:right}
+.warnings{margin:0;color:var(--warn);font-size:12.5px;white-space:pre-line}
+.warnings:empty{display:none}
+
+@media (max-width:1250px){.workspace{grid-template-columns:280px minmax(0,1fr)}.readout{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr)}.readout section{border-bottom:0;border-right:1px solid var(--rule)}.readout section:last-child{border-right:0}}
+@media (max-width:820px){.workspace{grid-template-columns:1fr}.readout{grid-template-columns:1fr}.readout section{border-right:0;border-bottom:1px solid var(--rule)}.bar .view,.bar .meta span.course{display:none}}
+@media (prefers-reduced-motion:reduce){.meter b{transition:none}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="1.8" fill="#55c08b"/></svg>OnTarget</div>
+  <div class="view">Shot analysis</div>
+  <div class="meta"><span class="course">Group 11 · ARTE 4110U</span><span id="status" class="live busy" role="status"><i></i><span id="statusText">Connecting to model</span></span></div>
+</header>
+
+<main class="workspace">
+  <aside class="panel rail" aria-label="Shot conditions">
+    <header><h2>Shot conditions</h2><p class="sub">Every change re-runs the saved models.</p></header>
+    <div id="controls"></div>
+    <p class="footnote">Location is measured from the goal: metres out from the goal line and metres sideways from the centre of the goal (0 is central, negative is left of goal and positive is right, as seen on the map). Player distances are converted from StatsBomb units at about 0.86 m each, so they are approximate. Non-penalty shots only.</p>
+  </aside>
+
+  <section class="panel stage" aria-label="Pitch">
+    <header>
+      <div><h2>Goal probability map</h2><p class="sub">Predicted xG from every area of the attacking half, under the conditions on the left. Click anywhere to move the shot.</p></div>
+    </header>
+    <div class="pitchwrap">
+      <svg id="heat" viewBox="0 0 856 676" role="img" aria-label="Attacking half of the pitch with goal-probability heatmap and the current shot"></svg>
+      <div class="scale">
+        <span>xG</span>
+        <div class="ramp"><b id="rampBar"></b><div class="ticks" id="rampTicks"></div></div>
+        <span class="hint">Angle to goal <strong id="angle">—</strong></span>
+      </div>
+    </div>
+  </section>
+
+  <aside class="panel readout" aria-label="Prediction">
+    <section class="kpi">
+      <div class="label">OnTarget MLP · expected goals</div>
+      <div class="value"><span id="mlp">—</span><small>xG</small></div>
+      <div class="pct" id="mlpp">&nbsp;</div>
+      <div class="meter"><b id="mlpMeter"></b></div>
+    </section>
+    <section>
+      <dl class="compare">
+        <dt>Logistic regression baseline</dt><dd id="lr">—</dd>
+        <dt>MLP minus baseline</dt><dd id="delta">—</dd>
+      </dl>
+    </section>
+    <section class="sens">
+      <h3>Defenders in the shooting cone</h3>
+      <p class="sub">Same shot, MLP xG as defenders are added.</p>
+      <div class="bars" id="defBars"></div>
+    </section>
+    <section hidden><p class="warnings" id="warnings"></p></section>
+  </aside>
+</main>
+<script src="dashboard.js?v=pro6"></script>
+</body>
+</html>

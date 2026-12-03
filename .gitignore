@@ -1,23 +1,32 @@
 open-data-master
+open-data-master.zip
 ontarget_shots_cleaned.parquet
+*.parquet
 
 # Python environment
 .venv/
 venv/
 __pycache__/
 *.pyc
+.pytest_cache/
 
 # Jupyter / Colab junk
 .ipynb_checkpoints/
+
+# Demo / generated outputs
+demo_predictions.csv
 
 # Data — never commit (guidelines rule). Document how to download it instead.
 data/
 *.json.gz
 
-# Model weights — too big to commit
+# Model weights and exported model artifacts
 *.pt
 *.pth
 *.ckpt
+*.joblib
+models/
+OnTarget_models.zip
 
 # Secrets
 .env

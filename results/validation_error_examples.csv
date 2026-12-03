@@ -1,0 +1,21 @@
+player_name,team_name,distance_to_goal,shot_angle_deg,body_part,shot_type,defenders_in_cone,one_on_one,open_goal,outcome_raw,mlp_prob,statsbomb_xg,error_type
+Álvaro Vázquez García,Kerala Blasters,69.0476,6.5408,Right Foot,Open Play,0,0,0,Goal,0.0028717662,0.0035248466,low_xg_actual_goal
+Raiderlin Nazareth Carrasco Vargas,CD Sporting de Huelva,79.7599,5.5446,Left Foot,Open Play,0,0,0,Goal,0.0042661335,0.015540408,low_xg_actual_goal
+Dominique Johanna Anna Petrone Janssen,VfL Wolfsburg WFC,40.0824,5.4016,Left Foot,Open Play,0,0,0,Goal,0.005162745,0.0067213653,low_xg_actual_goal
+Samuel Eto''o Fils,Barcelona,38.3814,11.6941,Right Foot,Open Play,0,0,0,Goal,0.006416674,0.0069834264,low_xg_actual_goal
+Giulia Gwinn,Germany Women's,19.6621,22.723,Right Foot,Open Play,5,0,0,Goal,0.00647188,0.053383652,low_xg_actual_goal
+Lucy Hope,Everton LFC,34.4549,12.2183,Right Foot,Open Play,0,0,0,Goal,0.008906715,0.0076147,low_xg_actual_goal
+Sophie Louise Ingle,Chelsea FCW,23.9376,16.1026,Left Foot,Open Play,2,0,0,Goal,0.008916624,0.019547438,low_xg_actual_goal
+Nerea Nevado Gómez,Athletic Club Bilbao,21.9493,7.9204,Left Foot,Open Play,1,0,0,Goal,0.0090450095,0.00647938,low_xg_actual_goal
+Fridolina Rolfö,Barcelona WFC,38.2047,5.13,Left Foot,Open Play,0,0,0,Goal,0.012049368,0.008023382,low_xg_actual_goal
+Lorenzo Insigne,Napoli,34.723,10.4769,Right Foot,Open Play,0,0,0,Goal,0.0129454965,0.006836641,low_xg_actual_goal
+Filip Kostić,Serbia,2.8284,116.5651,Right Foot,Open Play,0,0,1,Wayward,0.94983745,0.89477885,high_xg_actual_non_goal
+Lucas Rodrigues Moura da Silva,Paris Saint-Germain,4.8052,79.3215,Right Foot,Open Play,0,1,1,Saved,0.9106312,0.85737664,high_xg_actual_non_goal
+Jorge Rolando Pereyra Díaz,Kerala Blasters,4.0112,89.8389,Left Foot,Open Play,0,0,1,Off T,0.8998145,0.88956636,high_xg_actual_non_goal
+Jean Michaël Seri,OGC Nice,8.0498,49.728,Right Foot,Open Play,0,0,1,Off T,0.8831603,0.86520547,high_xg_actual_non_goal
+Vivianne Miedema,Arsenal WFC,2.2361,143.9726,Right Foot,Open Play,0,1,0,Saved,0.86280394,0.70709413,high_xg_actual_non_goal
+Lauren Hemp,Manchester City WFC,2.2361,124.5085,Left Foot,Open Play,0,0,1,Saved,0.8436536,0.6683743,high_xg_actual_non_goal
+Olivier Giroud,Arsenal,4.4944,82.875,Left Foot,Open Play,0,0,1,Wayward,0.8405385,0.75795543,high_xg_actual_non_goal
+Karim Bellarabi,Bayer Leverkusen,14.2271,24.2573,Right Foot,Open Play,0,0,1,Wayward,0.83604616,0.7756208,high_xg_actual_non_goal
+Pernille Mosegaard Harder,Chelsea FCW,3.5228,97.3063,Head,Open Play,0,1,1,Post,0.8205373,0.32054767,high_xg_actual_non_goal
+Pierre-Emerick Aubameyang,Borussia Dortmund,4.717,79.9317,Left Foot,Open Play,0,0,1,Off T,0.8135535,0.7939393,high_xg_actual_non_goal
