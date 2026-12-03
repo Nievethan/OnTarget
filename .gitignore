@@ -20,12 +20,10 @@ demo_predictions.csv
 data/
 *.json.gz
 
-# Model weights and exported model artifacts
+# Model weights: the final trained models in models/ ARE committed (small, needed for the demo).
+# Ignore other checkpoints and exported archives.
 *.pt
-*.pth
 *.ckpt
-*.joblib
-models/
 OnTarget_models.zip
 
 # Secrets

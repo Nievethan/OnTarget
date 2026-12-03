@@ -63,7 +63,7 @@ input[type=number]:hover,select:hover{border-color:#9fb0b0}
 .scale .ramp{flex:1;max-width:420px;position:relative;height:28px}
 .scale .ramp b{display:block;height:10px;border-radius:5px}
 .scale .ticks{position:absolute;left:0;right:0;top:13px;height:14px}
-.scale .ticks span{position:absolute;transform:translateX(-50%);font-size:11px}
+.scale .ticks span{position:absolute;transform:translateX(-50%);font-size:11px;white-space:nowrap}
 .scale .ticks span:first-child{transform:none}
 .scale .ticks span:last-child{transform:translateX(-100%)}
 .hint{margin-left:auto;font-size:12px;color:var(--ink-2)}
@@ -136,7 +136,6 @@ input[type=number]:hover,select:hover{border-color:#9fb0b0}
     <section>
       <dl class="compare">
         <dt>Logistic regression baseline</dt><dd id="lr">—</dd>
-        <dt>MLP minus baseline</dt><dd id="delta">—</dd>
       </dl>
     </section>
     <section class="sens">
@@ -147,6 +146,6 @@ input[type=number]:hover,select:hover{border-color:#9fb0b0}
     <section hidden><p class="warnings" id="warnings"></p></section>
   </aside>
 </main>
-<script src="dashboard.js?v=pro6"></script>
+<script src="dashboard.js?v=pro8"></script>
 </body>
 </html>

@@ -55,21 +55,26 @@ This document summarizes each member's contributions to the OnTarget project, in
 
 ---
 
-## Milestone 3 — Technical Checkpoint (December 4, 2026)
+## Milestone 3 — Final Submission (December 4, 2026)
 
 ### Nievethan Thanienayagam — Final Demo Visual Implementation
 
 - Final Demo Building
-- Update README.md and CONTIBRIBUTIONS.md
+- Updated README.md and CONTRIBUTIONS.md
 
 ### Gitae Yang — Finalized Notebook
 
 - Finalized the training notebook for Milestone 3 by updating evaluation metrics, learning curves, controlled experiments and model verification. Developed the interactive web demo and contributed to the final technical report and presentation.
 
-### Arno Nazarian — Visual Design/Debugging and Powerpoint Creation
+### Arno Nazarian — Demo Design, Presentation and Submission Preparation
 
-- Designed visual and architecture
-- Bug fixes on demo
+**Files:** `index.html`, `dashboard.js`, `README.md`, `results/EXPERIMENTS.md`, `requirements.txt`, `.gitignore`, `models/`
+
+- Redesigned the web demo interface: a single interactive pitch with the live xG heatmap, grouped shot controls, and a results panel with the defender-count sensitivity chart.
+- Converted the demo's location inputs to goal-relative metres and the player-distance inputs from StatsBomb units to approximate metres, with descriptions for each control.
+- Debugged the demo and verified that the redesigned interface leaves model inputs unchanged (live predictions match the saved held-out predictions).
+- Created the presentation slides and architecture visuals.
+- Prepared the final repository: committed the trained model weights, pinned the environment, documented the pipeline stages and retraining steps, and wrote the experiment index linking every reported number to its configuration, seeds and log.
 
 ---
 
@@ -78,7 +83,7 @@ This document summarizes each member's contributions to the OnTarget project, in
 | Member | Tool | Purpose |
 |---|---|---|
 | Gitae Yang | ChatGPT (OpenAI) | Code development and debugging assistance, visualization and interactive estimator design, result interpretation, and documentation review. |
-| Arno Nazarian | Claude (Anthropic) | Git and notebook assistance, debugging, evaluation methodology, and experiment code review. |
+| Arno Nazarian | Claude (Anthropic) | Git and notebook assistance, debugging, evaluation methodology, experiment code review, web demo redesign, and repository documentation. |
 | Nievethan Thanienayagam | Gemini (Google) | Used as a mentor to grasp concepts, debug, and develop. |
 
 All team members are responsible for reviewing, testing, and understanding their contributions. Experimental results are based on executed project code.
